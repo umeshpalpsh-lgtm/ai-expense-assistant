@@ -1,29 +1,202 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>AI Expense Assistant</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tulsi Art Hub premium moon wall lamps for bedrooms, cafes, studios, gifting and designer interiors.">
+    <title>{{ brand }} | Premium Moon Wall Lamps</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-
-<div class="chat-container">
-    <div class="header">
-        AI Expense Assistant 💬
-    </div>
-
-    <div id="chat-box" class="chat-box">
-        <div class="bot-message">
-            Hello 👋 Apni employee id batao. Example: E033
+    <header class="site-header">
+        <a href="#hero" class="brand-mark">{{ brand }}</a>
+        <nav class="desktop-nav" aria-label="Primary navigation">
+            <a href="#shop">Shop</a>
+            <a href="#corporate">Corporate Gifting</a>
+            <a href="#designers">Interior Designers</a>
+            <a href="#faq">FAQs</a>
+        </nav>
+        <div class="header-actions">
+            <a class="icon-button" href="https://instagram.com" aria-label="Instagram">◎</a>
+            <a class="icon-button" href="https://wa.me/{{ whatsapp_number }}" aria-label="WhatsApp">◐</a>
         </div>
-    </div>
+    </header>
 
-    <div class="input-area">
-        <input type="text" id="user-input" placeholder="Type your message..." />
-        <button onclick="sendMessage()">Send</button>
-    </div>
-</div>
+    <main>
+        <section id="hero" class="hero-section">
+            <div class="hero-overlay"></div>
+            <div class="hero-content reveal">
+                <p class="eyebrow">Large-format lunar wall art</p>
+                <h1>Bring the Moon Into Your Home</h1>
+                <p class="hero-copy">Luxury moon wall lamps with warm LED ambience for bedrooms, living rooms, cafes, studios and designer interiors.</p>
+                <div class="cta-row">
+                    <a class="primary-btn" href="#shop">Shop Moon Lamps</a>
+                    <a class="secondary-btn" href="#projects">View Interior Projects</a>
+                    <a class="whatsapp-btn" href="https://wa.me/{{ whatsapp_number }}">Order on WhatsApp</a>
+                </div>
+            </div>
+        </section>
 
-<script src="{{ url_for('static', filename='script.js') }}"></script>
+        <section id="shop" class="section collection-section">
+            <div class="section-heading reveal">
+                <p class="eyebrow">Made for Indian homes</p>
+                <h2>The Lunar Collection</h2>
+                <p>Choose your statement size based on room scale, budget and placement.</p>
+            </div>
+            <div class="product-grid">
+                {% for product in products %}
+                <article class="product-card reveal">
+                    <div class="product-media" style="--image: url('{{ product.image }}')">
+                        <span>{{ product.size }}</span>
+                    </div>
+                    <h3>{{ product.name }}</h3>
+                    <p>{{ product.tagline }}</p>
+                    <strong>Starts at ₹{{ "{:,}".format(product.price) }}</strong>
+                    <button class="secondary-btn small inquiry-trigger" data-interest="{{ product.name }}">View Details</button>
+                </article>
+                {% endfor %}
+            </div>
+        </section>
 
+        <section class="section feature-section" aria-label="Product features">
+            <div class="feature-grid">
+                {% for feature in features %}
+                <div class="feature-card reveal">
+                    <span class="feature-icon">✦</span>
+                    <strong>{{ feature }}</strong>
+                    <p>Premium finish and practical support for daily use.</p>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="section transformation-section">
+            <div class="section-heading reveal">
+                <h2>Turn a Blank Wall Into a Luxury Statement Wall</h2>
+                <p>Use warm lunar lighting to create a calm, cinematic focal point in minutes.</p>
+            </div>
+            <div class="before-after-card reveal">
+                <div class="before-panel"><span>Before</span></div>
+                <div class="after-panel"><span>After</span></div>
+                <div class="slider-line"><span>Slide to view glow</span></div>
+            </div>
+        </section>
+
+        <section id="projects" class="section lifestyle-section">
+            <div class="section-heading reveal">
+                <h2>Lifestyles in Lunar Light</h2>
+                <p>One design language, multiple high-value use cases.</p>
+            </div>
+            <div class="lifestyle-grid">
+                <article class="lifestyle-card tall reveal"><span>Bedroom Ambience</span></article>
+                <article class="lifestyle-card reveal"><span>Living Room Statement</span></article>
+                <article class="lifestyle-card reveal"><span>Cafe & Studio</span></article>
+                <article class="lifestyle-card wide reveal"><span>The Perfect Gift</span></article>
+            </div>
+        </section>
+
+        <section class="section b2b-section">
+            <article id="corporate" class="b2b-card reveal">
+                <p class="eyebrow">Bulk orders</p>
+                <h2>Corporate Gifting</h2>
+                <p>Premium moon wall lamps for real estate developers, hotels, luxury offices, festive gifting and premium client experiences.</p>
+                <ul>
+                    <li>Bulk discounts</li>
+                    <li>Custom branding</li>
+                    <li>Pan-India dispatch</li>
+                </ul>
+                <button class="primary-btn inquiry-trigger" data-interest="Corporate gifting package">Request Bulk Pricing</button>
+            </article>
+            <article id="designers" class="b2b-card reveal">
+                <p class="eyebrow">Trade program</p>
+                <h2>Interior Designers</h2>
+                <p>Designer-ready lunar lighting for bedrooms, kids rooms, lounges, cafes, boutique hotels and show flats.</p>
+                <ul>
+                    <li>Trade pricing</li>
+                    <li>Installation guidance</li>
+                    <li>Custom sizes</li>
+                </ul>
+                <button class="secondary-btn inquiry-trigger" data-interest="Interior designer catalogue">Get Designer Catalogue</button>
+            </article>
+        </section>
+
+        <section class="section testimonials-section">
+            <div class="section-heading reveal">
+                <h2>Loved by Connoisseurs</h2>
+            </div>
+            <div class="testimonial-grid">
+                <blockquote class="reveal">★★★★★<p>“It completely changed the mood of our bedroom. The warm glow feels premium and peaceful.”</p><cite>Ankit R., Gurugram</cite></blockquote>
+                <blockquote class="reveal">★★★★★<p>“Our cafe customers love taking photos near this wall. It became a feature corner.”</p><cite>Priya M., Pune</cite></blockquote>
+                <blockquote class="reveal">★★★★★<p>“Clean finish and perfect for a luxury apartment project.”</p><cite>Vikram S., Delhi NCR</cite></blockquote>
+            </div>
+            <div class="trust-row reveal">
+                <span>Quality inspected</span><span>Secure wooden packaging</span><span>Pan-India express</span><span>24/7 support</span>
+            </div>
+        </section>
+
+        <section id="faq" class="section faq-section">
+            <div class="section-heading reveal">
+                <h2>Frequently Asked Questions</h2>
+            </div>
+            <div class="faq-list reveal">
+                <details><summary>How do I mount the lamp?</summary><p>Every lamp ships with a wall mounting kit and simple electrician-friendly installation guide.</p></details>
+                <details><summary>Can I order a custom size?</summary><p>Yes. Custom project sizes are available for interior designers, cafes, hotels and studios.</p></details>
+                <details><summary>What about wire management?</summary><p>The rear panel is planned with a hidden wire route for a cleaner premium look.</p></details>
+                <details><summary>Do you offer bulk pricing?</summary><p>Yes. Share your quantity and branding needs to receive a custom corporate quote.</p></details>
+            </div>
+        </section>
+
+        <section class="section inquiry-section">
+            <div class="inquiry-card reveal">
+                <div>
+                    <p class="eyebrow">Start your order</p>
+                    <h2>Get pricing, catalogue or bulk quote</h2>
+                    <p>Fill this quick form and {{ brand }} will connect with you on WhatsApp.</p>
+                </div>
+                <form id="inquiry-form" class="inquiry-form">
+                    <input name="name" type="text" placeholder="Your name" required>
+                    <input name="phone" type="tel" placeholder="WhatsApp number" required>
+                    <select name="interest" aria-label="Interest">
+                        <option>24 inch Moon Wall Lamp</option>
+                        <option>36 inch Moon Wall Lamp</option>
+                        <option>48 inch Moon Wall Lamp</option>
+                        <option>Corporate gifting package</option>
+                        <option>Interior designer catalogue</option>
+                    </select>
+                    <textarea name="message" placeholder="Tell us your room/project requirement"></textarea>
+                    <button class="primary-btn" type="submit">Send Inquiry</button>
+                    <p id="form-status" role="status"></p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div>
+            <h3>{{ brand }}</h3>
+            <p>Premium lunar wall art for sophisticated spaces. Made with care in India.</p>
+            <div class="social-row"><span>◎</span><span>◐</span><span>✉</span></div>
+        </div>
+        <div>
+            <h4>Company</h4>
+            <a href="#shop">Shop</a><a href="#corporate">Corporate</a><a href="#designers">Designers</a>
+        </div>
+        <div>
+            <h4>Customer Care</h4>
+            <a href="#faq">Shipping Policy</a><a href="#faq">Returns</a><a href="#faq">Warranty</a>
+        </div>
+        <form class="newsletter-form">
+            <h4>Stay Radiant</h4>
+            <p>Join our list for exclusive launch offers and designer tips.</p>
+            <label><input type="email" placeholder="Your email"><button type="button">Join</button></label>
+        </form>
+        <small>© {{ year }} {{ brand }}. All rights reserved.</small>
+    </footer>
+
+    <a class="floating-whatsapp" href="https://wa.me/{{ whatsapp_number }}" aria-label="Chat on WhatsApp">WhatsApp</a>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
 </html>
